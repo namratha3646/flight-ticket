@@ -1,0 +1,6 @@
+{
+  "name": "Meridian Air — Flight Reservation & Booking System",
+  "description": "Full-stack flight search, seat selection, transactional booking, passenger management, support desk, and airline admin operations platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

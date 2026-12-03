@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" width="1120" height="760" font-family="DM Sans, Arial, sans-serif">
+  <rect width="1120" height="760" fill="#f8fafc"/>
+  <text x="560" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Meridian Air — Booking Sequence Diagram (Including Recheck &amp; Payment Failure Paths)</text>
+
+  <!-- Lifelines -->
+  <g font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">
+    <rect x="45" y="60" width="130" height="36" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="110" y="83">Passenger UI</text>
+    <line x1="110" y1="96" x2="110" y2="725" stroke="#94a3b8" stroke-dasharray="5,5"/>
+
+    <rect x="275" y="60" width="150" height="36" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+    <text x="350" y="83">Express API</text>
+    <line x1="350" y1="96" x2="350" y2="725" stroke="#94a3b8" stroke-dasharray="5,5"/>
+
+    <rect x="535" y="60" width="160" height="36" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+    <text x="615" y="83">SQLite DB (TX)</text>
+    <line x1="615" y1="96" x2="615" y2="725" stroke="#94a3b8" stroke-dasharray="5,5"/>
+
+    <rect x="815" y="60" width="190" height="36" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+    <text x="910" y="83">Payment Simulator</text>
+    <line x1="910" y1="96" x2="910" y2="725" stroke="#94a3b8" stroke-dasharray="5,5"/>
+  </g>
+
+  <!-- 1. Search -->
+  <line x1="110" y1="130" x2="345" y2="130" stroke="#0f172a" stroke-width="1.5"/>
+  <polygon points="348,130 339,125 339,135" fill="#0f172a"/>
+  <text x="230" y="122" text-anchor="middle" font-size="11" fill="#0f172a">1. GET /api/flights/search</text>
+
+  <line x1="350" y1="154" x2="610" y2="154" stroke="#0f172a" stroke-width="1.5"/>
+  <polygon points="613,154 604,149 604,159" fill="#0f172a"/>
+  <text x="482" y="146" text-anchor="middle" font-size="11" fill="#0f172a">2. Query active schedules, fares, available_seats</text>
+
+  <line x1="615" y1="180" x2="115" y2="180" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="112,180 121,175 121,185" fill="#1d4ed8"/>
+  <text x="365" y="172" text-anchor="middle" font-size="11" fill="#1d4ed8">3. Return matching options + fare breakdown</text>
+
+  <!-- 2. Recheck -->
+  <line x1="110" y1="220" x2="345" y2="220" stroke="#0f172a" stroke-width="1.5"/>
+  <polygon points="348,220 339,215 339,225" fill="#0f172a"/>
+  <text x="230" y="212" text-anchor="middle" font-size="11" fill="#0f172a">4. POST /api/bookings/recheck (expectedTotal, seats)</text>
+
+  <line x1="350" y1="244" x2="610" y2="244" stroke="#0f172a" stroke-width="1.5"/>
+  <polygon points="613,244 604,239 604,249" fill="#0f172a"/>
+  <text x="482" y="236" text-anchor="middle" font-size="11" fill="#0f172a">5. Verify fare_version, seat status, capacity</text>
+
+  <!-- Alt Box: Stale Fare / Seat Taken -->
+  <rect x="75" y="260" width="570" height="58" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="90" y="278" font-size="11" font-weight="700" fill="#991b1b">ALT [Fare changed OR selected seat unavailable]</text>
+  <line x1="350" y1="298" x2="115" y2="298" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="112,298 121,293 121,303" fill="#dc2626"/>
+  <text x="232" y="293" text-anchor="middle" font-size="11" fill="#991b1b">409 Conflict (FARE_CHANGED / SEAT_UNAVAILABLE)</text>
+
+  <!-- 3. Checkout TX -->
+  <line x1="110" y1="352" x2="345" y2="352" stroke="#0f172a" stroke-width="1.5"/>
+  <polygon points="348,352 339,347 339,357" fill="#0f172a"/>
+  <text x="230" y="344" text-anchor="middle" font-size="11" fill="#0f172a">6. POST /api/bookings/checkout (idempotencyKey)</text>
+
+  <line x1="350" y1="382" x2="610" y2="382" stroke="#15803d" stroke-width="1.5"/>
+  <polygon points="613,382 604,377 604,387" fill="#15803d"/>
+  <text x="482" y="374" text-anchor="middle" font-size="11" fill="#15803d">7. BEGIN IMMEDIATE: check idempotency, insert pending_payment</text>
+
+  <line x1="350" y1="416" x2="905" y2="416" stroke="#b45309" stroke-width="1.5"/>
+  <polygon points="908,416 899,411 899,421" fill="#b45309"/>
+  <text x="630" y="408" text-anchor="middle" font-size="11" fill="#b45309">8. Process tokenized test payment</text>
+
+  <!-- Alt Box: Payment Outcome -->
+  <rect x="75" y="434" width="870" height="106" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="90" y="454" font-size="11" font-weight="700" fill="#92400e">ALT [Payment Declined / Cancelled / Timed Out]</text>
+  <line x1="910" y1="474" x2="355" y2="474" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="352,474 361,469 361,479" fill="#b45309"/>
+  <text x="630" y="468" text-anchor="middle" font-size="11" fill="#92400e">Return declined / cancelled / timed_out</text>
+
+  <line x1="350" y1="500" x2="610" y2="500" stroke="#92400e" stroke-width="1.5"/>
+  <polygon points="613,500 604,495 604,505" fill="#92400e"/>
+  <text x="482" y="494" text-anchor="middle" font-size="11" fill="#92400e">Mark payment_failed (seats NOT reserved), COMMIT</text>
+
+  <line x1="350" y1="526" x2="115" y2="526" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="112,526 121,521 121,531" fill="#dc2626"/>
+  <text x="232" y="520" text-anchor="middle" font-size="11" fill="#991b1b">402 / 504 Error + Safe Retry Prompt</text>
+
+  <!-- Success Path -->
+  <rect x="75" y="556" width="870" height="150" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="90" y="576" font-size="11" font-weight="700" fill="#166534">ELSE [Payment Succeeded]</text>
+
+  <line x1="910" y1="596" x2="355" y2="596" stroke="#15803d" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="352,596 361,591 361,601" fill="#15803d"/>
+  <text x="630" y="589" text-anchor="middle" font-size="11" fill="#166534">9. Payment authorized (provider_ref)</text>
+
+  <line x1="350" y1="628" x2="610" y2="628" stroke="#15803d" stroke-width="1.5"/>
+  <polygon points="613,628 604,623 604,633" fill="#15803d"/>
+  <text x="482" y="620" text-anchor="middle" font-size="11" fill="#166534">10. Decrement fares, lock seats, set confirmed, insert notification &amp; audit, COMMIT</text>
+
+  <line x1="350" y1="674" x2="115" y2="674" stroke="#15803d" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="112,674 121,669 121,679" fill="#15803d"/>
+  <text x="232" y="666" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">11. 201 Created (Booking Ref PNR + Itinerary)</text>
+</svg>

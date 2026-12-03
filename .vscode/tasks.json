@@ -1,0 +1,17 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run Meridian Air Development Server",
+      "type": "shell",
+      "command": "cmd.exe",
+      "args": [
+        "/K",
+        "set PORT=3333&& npm run dev"
+      ],
+      "isBackground": true,
+      "problemMatcher": [],
+      "group": "build"
+    }
+  ]
+}

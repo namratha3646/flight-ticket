@@ -219,7 +219,7 @@ export function SearchSection({
                     setLocalErrors((p) => ({ ...p, origin: '' }));
                   }}
                   aria-invalid={Boolean(errors.origin)}
-                  className="w-full h-11 px-3 text-sm bg-white border border-slate-300 rounded-lg"
+                  className="w-full h-11 px-3 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg"
                 >
                   {airports.map((a) => (
                     <option key={a.code} value={a.code}>
@@ -255,7 +255,7 @@ export function SearchSection({
                     setLocalErrors((p) => ({ ...p, destination: '' }));
                   }}
                   aria-invalid={Boolean(errors.destination)}
-                  className="w-full h-11 px-3 text-sm bg-white border border-slate-300 rounded-lg"
+                  className="w-full h-11 px-3 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg"
                 >
                   {airports.map((a) => (
                     <option key={a.code} value={a.code}>
@@ -328,7 +328,7 @@ export function SearchSection({
                     id="search-passengers"
                     value={passengers}
                     onChange={(e) => setPassengers(Number(e.target.value))}
-                    className="w-full h-11 pl-9 pr-3 text-sm border border-slate-300 rounded-lg bg-white"
+                    className="w-full h-11 pl-9 pr-3 text-sm text-slate-900 border border-slate-300 rounded-lg bg-white"
                   >
                     {[1, 2, 3, 4, 5, 6].map((n) => (
                       <option key={n} value={n}>
@@ -348,7 +348,7 @@ export function SearchSection({
                   id="search-cabin"
                   value={cabinClass}
                   onChange={(e) => setCabinClass(e.target.value as CabinClass)}
-                  className="w-full h-11 px-3 text-sm border border-slate-300 rounded-lg bg-white"
+                  className="w-full h-11 px-3 text-sm text-slate-900 border border-slate-300 rounded-lg bg-white"
                 >
                   <option value="economy">Economy</option>
                   <option value="premium_economy">Premium Economy</option>

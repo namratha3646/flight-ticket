@@ -14,12 +14,24 @@ import { AdminConsoleView } from './components/AdminConsoleView';
 import { ArchitectureDocsView } from './components/ArchitectureDocsView';
 import type { Airport, AppView, BookingRecord, FlightOption, FlightSearchCriteria } from './types';
 
+const FALLBACK_AIRPORTS: Airport[] = [
+  { code: 'SFO', name: 'San Francisco International Airport', city: 'San Francisco', country: 'United States', timezone: 'America/Los_Angeles' },
+  { code: 'JFK', name: 'John F. Kennedy International Airport', city: 'New York', country: 'United States', timezone: 'America/New_York' },
+  { code: 'LHR', name: 'London Heathrow Airport', city: 'London', country: 'United Kingdom', timezone: 'Europe/London' },
+  { code: 'HND', name: 'Tokyo Haneda Airport', city: 'Tokyo', country: 'Japan', timezone: 'Asia/Tokyo' },
+  { code: 'ZRH', name: 'Zurich Airport', city: 'Zurich', country: 'Switzerland', timezone: 'Europe/Zurich' },
+  { code: 'SIN', name: 'Singapore Changi Airport', city: 'Singapore', country: 'Singapore', timezone: 'Asia/Singapore' },
+  { code: 'CDG', name: 'Paris Charles de Gaulle Airport', city: 'Paris', country: 'France', timezone: 'Europe/Paris' },
+  { code: 'DXB', name: 'Dubai International Airport', city: 'Dubai', country: 'United Arab Emirates', timezone: 'Asia/Dubai' },
+  { code: 'DEL', name: 'Indira Gandhi International Airport', city: 'Delhi', country: 'India', timezone: 'Asia/Kolkata' },
+];
+
 function MeridianAppShell() {
   const { sessionExpiredNotice, clearSessionExpiredNotice } = useAuth();
   const [activeView, setActiveView] = useState<AppView>('search');
   const [authModalOpen, setAuthModalOpen] = useState(false);
 
-  const [airports, setAirports] = useState<Airport[]>([]);
+  const [airports, setAirports] = useState<Airport[]>(FALLBACK_AIRPORTS);
   const [criteria, setCriteria] = useState<FlightSearchCriteria>({
     tripType: 'round_trip',
     origin: 'SFO',

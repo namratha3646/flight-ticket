@@ -7,7 +7,8 @@ import { createApp } from './server/app.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 3000);
-const isProduction = process.env.NODE_ENV === 'production';
+const isProduction =
+  process.env.NODE_ENV === 'production' || process.env.RENDER === 'true';
 
 async function startServer() {
   const db = getDb();

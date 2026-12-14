@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: meridian-air-api
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_PATH
+        value: ./data/meridian.db
+      - key: PAYMENT_MODE
+        value: simulator
+      - key: ALLOWED_ORIGINS
+        value: https://flightsdfnamratha.netlify.app

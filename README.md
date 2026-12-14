@@ -57,6 +57,19 @@ npm run build  # Production build
 npm test       # Integration and unit tests
 ```
 
+## Deploying the frontend and API
+
+Netlify only hosts static files and cannot run this project's Express and SQLite
+backend. Deploy the repository as a Render web service using [`render.yaml`](./render.yaml),
+then set the Netlify build environment variable:
+
+```text
+VITE_API_BASE_URL=https://your-render-service.onrender.com
+```
+
+Redeploy Netlify after setting the variable. The Render service allows CORS from
+`https://flightsdfnamratha.netlify.app` by default.
+
 ## Project Documentation
 
 - **API Reference:** [`docs/API.md`](./docs/API.md)

@@ -14,6 +14,7 @@ export class ApiError extends Error {
 }
 
 let sessionExpiredHandler: (() => void) | null = null;
+const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
 
 export function registerSessionExpiredHandler(fn: () => void): void {
   sessionExpiredHandler = fn;
@@ -34,7 +35,7 @@ export async function apiRequest<T>(
     headers.Authorization = `Bearer ${options.token}`;
   }
 
-  const res = await fetch(path, {
+  const res = await fetch(`${apiBaseUrl}${path}`, {
     method: options.method || 'GET',
     headers,
     body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
